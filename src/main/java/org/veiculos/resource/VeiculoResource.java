@@ -1,6 +1,7 @@
 package org.veiculos.resource;
 
 import Client.DollarService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -36,7 +37,9 @@ public class VeiculoResource {
     @Operation(summary = "Lista todos os veículos", description = "Retorna todos os veículos cadastrados no sistema.")
     @APIResponse(responseCode = "200", description = "Lista retornada com sucesso",
             content = @Content(mediaType = MediaType.APPLICATION_JSON, schema = @Schema(implementation = Veiculo.class)))
+
     @GET
+    @RolesAllowed({"user", "admin"})
     public List<Veiculo> listarTodos() {
         return veiculoService.findAll();
     }
@@ -63,8 +66,9 @@ public class VeiculoResource {
     @Operation(summary = "Cria um novo veículo")
     @APIResponse(responseCode = "201", description = "Veículo criado com sucesso")
     @APIResponse(responseCode = "409", description = "Conflito ao criar veículo (duplicado ou inválido)")
+     @Transactional
     @POST
-    @Transactional
+    @RolesAllowed("admin")
     public Response criar(@Valid Veiculo veiculo) {
         try {
             Veiculo novo = veiculoService.save(veiculo);
