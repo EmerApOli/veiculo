@@ -21,7 +21,8 @@ public class Veiculo {
         private String cor;
          private int ano;
         private double preco;
-        private boolean ativo = true; // Soft delete
+        private Double precoDolar;
+        private boolean ativo = true;
         private  String placa;
 
     }
